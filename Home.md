@@ -2,10 +2,10 @@ Welcome to the TownNPCGuide wiki!
 
 This guide was originally written as a GitHub Gist and is in the process of being migrated to this wiki. View the Gist here: https://gist.github.com/Rijam/c67eb86eb3aef9db7ac474ad5ef7dfba
 
-### Table of Contents
+## Table of Contents
 
-#### Basic Guides
-* [Preliminaries and What are Town NPCs?](Preliminaries-and-What-are-Town-NPCs?)
+### Basic Guides
+* [Preliminaries and What are Town NPCs?](Preliminaries-and-What-are-Town-NPCs%3F)
 * [Spriting](Spriting)
   * [Design](Spriting#design)
   * [Head Icon](Spriting#head-icon)
@@ -45,7 +45,7 @@ This guide was originally written as a GitHub Gist and is in the process of bein
   * [Shop](Editing-Vanilla-NPCs-with-Global-NPC#shop)
   * [Happiness](Editing-Vanilla-NPCs-with-Global-NPC#happines)
 
-#### Intermediate Guides
+### Intermediate Guides
 * [Traveling Merchant](#Traveling-Merchant) TODO
 * [Skeleton Merchant](#Skeleton-Merchant) TODO
 * [Mod Emote](Mod-Emote)
@@ -61,7 +61,7 @@ This guide was originally written as a GitHub Gist and is in the process of bein
   * [Virtual Currency](Custom-Currencies#virtual-currency)
   * [Using the Currencies in a Shop](Custom-Currencies#using-the-currencies-in-a-Shop)
 
-#### Advanced Guides
+### Advanced Guides
 * [Cross Mod Things](Cross-Mod-Things)
   * [Chat](Cross-Mod-Things#chat)
   * [Shop](Cross-Mod-Things#shop)
