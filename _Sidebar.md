@@ -1,4 +1,4 @@
-# Basic Guides
+## Basic Guides
 
 * [Preliminaries and What are Town NPCs?](Preliminaries-and-What-are-Town-NPCs%3F)
 * [Spriting](Spriting)
@@ -16,7 +16,7 @@
 * [Misc](Misc)
 * [Editing Vanilla NPCs with Global NPC](Editing-Vanilla-NPCs-with-Global-NPC)
 
-# Intermediate Guides
+## Intermediate Guides
 
 * [Traveling Merchant](#Traveling-Merchant) TODO
 * [Skeleton Merchant](#Skeleton-Merchant) TODO
@@ -25,7 +25,7 @@
 * [Rescuable Town NPC](Rescuable-Town-NPC)
 * [Custom Currencies](Custom-Currencies)
 
-# Advanced Guides
+## Advanced Guides
 
 * [Cross Mod Things](Cross-Mod-Things)
 * [Advanced Shop](Advanced-Shop)
