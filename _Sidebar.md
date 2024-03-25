@@ -2,7 +2,7 @@
 
 * [Preliminaries and What are Town NPCs?](Preliminaries-and-What-are-Town-NPCs%3F)
 * [Spriting](Spriting)
-* [Create Your Town NPC's Class](Create-Your-Town-NPCs-Class)
+* [Create Your Town NPC's Class](Create-Your-Town-NPC's-Class)
 * [Spawn Condition](Spawn-Condition)
 * [Names](Names)
 * [Chat](Chat)
