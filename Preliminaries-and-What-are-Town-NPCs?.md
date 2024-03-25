@@ -13,6 +13,7 @@ There are many other useful resources available.
 * [tModLoader Wiki](https://github.com/tModLoader/tModLoader/wiki) The tModLoader wiki. Learn all about making mods here such as creating items and projectiles.
   * [tModLoader Wiki: Localization](https://github.com/tModLoader/tModLoader/wiki/Localization) Localization is used a lot when creating mods. Learn more about it here.
   * [tModLoader Wiki: Conditions](https://github.com/tModLoader/tModLoader/wiki/Conditions) Conditions are used for a Town NPC's shop. Learn more about them here.
+  * [tModLoader Wiki: Autoloading](https://github.com/tModLoader/tModLoader/wiki/Basic-Autoload) Learn how tModLoader automatically loads textures for you and other automatic things.
 * [tModLoader Example Mod (stable branch)](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) Example Mod has many examples that you can learn from.
   * [Example Person](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExamplePerson.cs) Example Mod's Town NPC.
   * [Example Traveling Merchant](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleTravelingMerchant.cs) Example Mod's Traveling Merchant.
