@@ -54,8 +54,23 @@ There are many more things that you can set in `SetStaticDefaults()` and `SetDef
 
 The "profession" of the Town NPC will be autoloaded based on the class name. If you wish to change it (without changing the class name) change the `DisplayName` in your localization file. Check out the [autoloading](https://github.com/tModLoader/tModLoader/wiki/Basic-Autoload) and [localization guides](https://github.com/tModLoader/tModLoader/wiki/Localization) if you are unfamiliar with how those work.
 
+```yml
+Mods: {
+	TownNPCGuide: {
+
+		# Other keys omitted for this example
+
+		NPCs: {
+			TutorialTownNPC: {
+				DisplayName: Tutorial Town NPC
+			}
+		}
+	}
+}
+```
+
 
 ***
-* Previous page:
-* Next page:
+* Previous page: [Spriting](Spriting)
+* Next page: [Spawn Condition](Spawn-Condition)
 ***
