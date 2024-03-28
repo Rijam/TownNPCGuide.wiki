@@ -40,10 +40,10 @@ This guide was originally written as a GitHub Gist and is in the process of bein
   * [Drop an item on death](Misc#drop-an-item-on-death)
   * [Census Support](Misc#census-support)
   * [Other](Misc#other)
-* [Editing Vanilla NPCs with Global NPC](Editing-Vanilla-NPCs-with-Global-NPC)
-  * [Chat](Editing-Vanilla-NPCs-with-Global-NPC#chat)
-  * [Shop](Editing-Vanilla-NPCs-with-Global-NPC#shop)
-  * [Happiness](Editing-Vanilla-NPCs-with-Global-NPC#happiness)
+* [Editing Vanilla NPCs with GlobalNPC](Editing-Vanilla-NPCs-with-GlobalNPC)
+  * [Chat](Editing-Vanilla-NPCs-with-GlobalNPC#chat)
+  * [Shop](Editing-Vanilla-NPCs-with-GlobalNPC#shop)
+  * [Happiness](Editing-Vanilla-NPCs-with-GlobalNPC#happiness)
 
 ### Intermediate Guides
 * [Traveling Merchant](Traveling-Merchant) TODO
