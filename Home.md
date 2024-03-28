@@ -43,11 +43,11 @@ This guide was originally written as a GitHub Gist and is in the process of bein
 * [Editing Vanilla NPCs with Global NPC](Editing-Vanilla-NPCs-with-Global-NPC)
   * [Chat](Editing-Vanilla-NPCs-with-Global-NPC#chat)
   * [Shop](Editing-Vanilla-NPCs-with-Global-NPC#shop)
-  * [Happiness](Editing-Vanilla-NPCs-with-Global-NPC#happines)
+  * [Happiness](Editing-Vanilla-NPCs-with-Global-NPC#happiness)
 
 ### Intermediate Guides
-* [Traveling Merchant](#Traveling-Merchant) TODO
-* [Skeleton Merchant](#Skeleton-Merchant) TODO
+* [Traveling Merchant](Traveling-Merchant) TODO
+* [Skeleton Merchant](Skeleton-Merchant) TODO
 * [Mod Emote](Mod-Emote)
   * [Emote Sprite](Mod-Emote#emote-sprite)
   * [Emote Code](Mod-Emote#emote-code)
