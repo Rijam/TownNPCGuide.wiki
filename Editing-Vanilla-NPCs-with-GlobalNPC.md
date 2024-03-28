@@ -42,5 +42,5 @@ As mentioned in the Happiness section, we can't add new happiness dialog for spe
 
 ***
 * Previous page: [Misc](Misc)
-* Next page: [Intermediate - Traveling Merchant](Traveling Merchant)
+* Next page: [Intermediate - Traveling Merchant](Traveling-Merchant)
 ***
