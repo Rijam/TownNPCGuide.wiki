@@ -50,7 +50,7 @@ public override void SetDefaults() {
 There are many more things that you can set in `SetStaticDefaults()` and `SetDefaults()`, those will be covered in the others sections of this guide.
 
 # Setting the NPC Name in Localization File
-*Not to be confused with the random names that a Town NPC can have, see the [Names](#names) section for that.*
+*Not to be confused with the random names that a Town NPC can have, see the [Names](Names) section for that.*
 
 The "profession" of the Town NPC will be autoloaded based on the class name. If you wish to change it (without changing the class name) change the `DisplayName` in your localization file. Check out the [autoloading](https://github.com/tModLoader/tModLoader/wiki/Basic-Autoload) and [localization guides](https://github.com/tModLoader/tModLoader/wiki/Localization) if you are unfamiliar with how those work.
 
