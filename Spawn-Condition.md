@@ -86,7 +86,7 @@ public override bool CheckConditions(int left, int right, int top, int bottom) {
 }
 ```
 
-In this example, we are checking if the house is in a surface Hallow biome. We make sure the height is correct, then count the number of Hallow tiles in the area to see if it counts as a Hallow biome. Why is this so complex? Why can't we just know what biome the house is in? Generally, only players know which biome they are in. NPCs, even bosses, don't know what biome they are in and base it off of where the player is. More on this in the [Shop](#Shop) section.
+In this example, we are checking if the house is in a surface Hallow biome. We make sure the height is correct, then count the number of Hallow tiles in the area to see if it counts as a Hallow biome. Why is this so complex? Why can't we just know what biome the house is in? Generally, only players know which biome they are in. NPCs, even bosses, don't know what biome they are in and base it off of where the player is. More on this in the [Shop](Shop) section.
 
 # Rescuable Town NPC
 
