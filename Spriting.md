@@ -34,7 +34,7 @@ Town NPCs follow specific framing to display correctly. In this guide, we will b
   * These two frames are used when the Town NPC is talking or playing Rock Paper Scissors.
 * Frame 18: Sitting
   * This frame is used when the Town NPC sits in a chair, typically at night time.
-  * *Advanced note: The sprite is drawn on the screen 2 real pixels higher than where the NPC normally is drawn. Do not worry about this when creating the sprite, but it is useful to know for drawing glow masks and other effects. See [Advanced - Drawing](#advanced---drawing)
+  * *Advanced note: The sprite is drawn on the screen 2 real pixels higher than where the NPC normally is drawn. Do not worry about this when creating the sprite, but it is useful to know for drawing glow masks and other effects. See [Advanced - Drawing](Drawing)
 * Frame 19: Talking
   * This frame is used when the Town NPC is talking. Depending on the design of your Town NPC, it may not make sense to have their mouth visible.
 * Frame 20: Blinking/Eyes Closed
@@ -60,7 +60,7 @@ For this guide, we will be using this sprite which has 25 total frames (0-24)
 
 ![TutorialTownNPC](https://user-images.githubusercontent.com/11262234/225559469-10808448-4693-4ab9-b1c7-64b320fcbc93.png)
 
-For a female sprite, check the [Profile](#profile) section.
+For a female sprite, check the [Profile](Profile) section.
 
 ## Extract Vanilla Sprites
 Use a tool such as [TConvert](https://forums.terraria.org/index.php?threads/61706/) to extract the vanilla assets. Most of the sprites will be in the `Images/TownNPCs` folder. The remaining sprites will be named `NPC_#`. Use [this page](https://terraria.wiki.gg/wiki/NPC_IDs) to find the NPC ID for the Town NPC you are looking for.
@@ -79,6 +79,6 @@ The [Player Renderer](https://steamcommunity.com/sharedfiles/filedetails/?id=283
 This mod can provide a great starting point for designing your Town NPC. Most notably the walking frames, which are the most annoying parts of the sprite sheet to create.
 
 ***
-* Previous page:
-* Next page:
+* Previous page: [Preliminaries and What are Town NPCs?](Preliminaries-and-What-are-Town-NPCs%3F)
+* Next page: [Create Your Town NPC's Class](Create-Your-Town-NPC's-Class)
 ***
