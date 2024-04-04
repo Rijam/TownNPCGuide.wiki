@@ -100,5 +100,5 @@ This is not the only way to set up an emote. Check [Example Mod](https://github.
 
 ***
 * Previous page: [Skeleton Merchant](Skeleton-Merchant)
-* Next page: [Preferred Emote](Preferred-Emote)
+* Next page: [Preferred Emotes](Preferred-Emotes)
 ***
