@@ -1,5 +1,3 @@
-WIP
-
 How do we change things about the vanilla Town NPCs? To do this, we need to create a new class that inherits `GlobalNPC`. `GlobalNPC` allows us to change things about all NPCs, including vanilla NPCs.
 
 ```cs
