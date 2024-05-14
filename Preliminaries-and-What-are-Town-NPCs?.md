@@ -17,7 +17,7 @@ There are many other useful resources available.
 * [tModLoader Example Mod (stable branch)](https://github.com/tModLoader/tModLoader/tree/stable/ExampleMod) Example Mod has many examples that you can learn from.
   * [Example Person](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExamplePerson.cs) Example Mod's Town NPC.
   * [Example Traveling Merchant](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleTravelingMerchant.cs) Example Mod's Traveling Merchant.
-  * [Example Bone Merchant](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleBoneMerchant.cs) Example Mod's Skeleton Merhcant.
+  * [Example Bone Merchant](https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/NPCs/ExampleBoneMerchant.cs) Example Mod's Skeleton Merchant.
 * [Terraria Wiki](https://terraria.wiki.gg/wiki/Terraria_Wiki) Has detailed pages for pretty much anything vanilla Terraria related.
   * [Terraria Wiki: Data IDs](https://terraria.wiki.gg/wiki/Data_IDs) Find the internal IDs for vanilla things.
   * [Terraria Wiki: NPCs](https://terraria.wiki.gg/wiki/NPCs) Information about Terraria's Town NPCs.
