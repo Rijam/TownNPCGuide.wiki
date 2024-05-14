@@ -19,7 +19,94 @@ namespace TownNPCGuide.Content.NPCs.TownNPCs
 
 # Chat
 
+For editing chat, we override `GetChat()` and set the referenced `chat` string to the new chat message. Make sure to add some randomization to whether or not the chat message gets picked, or only your message will be chosen.
+
+```cs
+public override void GetChat(NPC npc, ref string chat) {
+	// We check to see if the NPC is the type of NPC we want to add chat to.
+	if (npc.type == NPCID.Guide) {
+		// Add a random chance for it to be chosen. Otherwise, this line will override all the other lines.
+		if (Main.rand.NextBool(4)) {
+			// Set the chat variable to our new chat message from our localization.
+			// The localization keys don't necessarily need to follow this pattern. This is just an example.
+			chat = Language.GetTextValue("Mods.TownNPCGuide.NPCs.Guide.Dialogue.ModdedDialogue");
+		}
+	}
+
+	// We could use a switch statement instead, too.
+	switch (npc.type) {
+		case NPCID.Nurse:
+			if (Main.rand.NextBool(4)) {
+				chat = Language.GetTextValue("Mods.TownNPCGuide.NPCs.Nurse.Dialogue.ModdedDialogue");
+			}
+			break;
+		case NPCID.ArmsDealer:
+			// We can add any other conditions just like normal.
+
+			// FindFirstNPC will return the index of the NPC in the Main.npc[] array. Or -1 if nothing is found.
+			int tutorialNPC = NPC.FindFirstNPC(ModContent.NPCType<TutorialTownNPC>());
+			if (Main.rand.NextBool(6) && tutorialNPC > 0) {
+				chat = Language.GetTextValue("Mods.TownNPCGuide.NPCs.ArmsDealer.Dialogue.TutorialTownNPCPresent", Main.npc[tutorialNPC].FullName);
+			}
+			break;
+		case NPCID.Dryad:
+			if (Main.rand.NextBool(8) && Condition.IsNpcShimmered.IsMet() && WorldGen.tEvil > 0 && WorldGen.tBlood > 0) {
+				chat = Language.GetTextValue("Mods.TownNPCGuide.NPCs.Dryad.Dialogue.Shimmered", Main.worldName, WorldGen.tEvil, WorldGen.tBlood);
+			}
+			break;
+		case NPCID.Steampunker:
+			if (Main.rand.NextBool(3)) {
+				// We could use a Weighted Random string, too.
+				WeightedRandom<string> lines = new();
+
+				lines.Add(Language.GetTextValue("Mods.TownNPCGuide.NPCs.Steampunker.Dialogue.Standard1"), 1.2);
+				lines.Add(Language.GetTextValue("Mods.TownNPCGuide.NPCs.Steampunker.Dialogue.Standard2"), 0.6);
+				lines.Add(Language.GetTextValue("Mods.TownNPCGuide.NPCs.Steampunker.Dialogue.Standard3"), 2);
+				chat = lines; // lines is implicitly cast to a string.
+			}
+			break;
+	}
+}
+```
+
 # Shop
+
+We can easily edit existing shops with `ModifyShop()`. You can check `shop.NpcType` for the NPC that the shop is assigned to. `shop.Name` will also be the internal name of the shop. All of the vanilla shop names are `"Shop"` except for the Painter's Decor shop which is named `"Decor"`.
+
+The Traveling Merchant shop works in a different way. Items can easily be added with `SetupTravelShop()`, but removing items is much more difficult.
+
+```cs
+public override void ModifyShop(NPCShop shop) {
+	// Check the NPC Type on the shop, then add the item.
+	if (shop.NpcType == NPCID.Merchant) {
+		shop.Add(ItemID.TinPickaxe);
+	}
+
+	if (shop.NpcType == NPCID.Painter) {
+		// The Painter for example has two shops.
+		// If we don't want our item to go item to show in both shops, we need to specify which shop to add the item to.
+		if (shop.Name == "Decor") {
+			shop.Add(ItemID.SparkyPainting);
+		}
+		// All default shop names are "Shop".
+		if (shop.Name == "Shop") { // or shop.Name != "Decor"
+			shop.Add(ItemID.EchoCoating);
+		}
+	}
+}
+
+// Traveling Merchant uses a different system for his shop.
+// If you were familiar with the Pre-1.4.4 shop system, it is still using that.
+public override void SetupTravelShop(int[] shop, ref int nextSlot) {
+	if (NPC.downedBoss1 && Main.rand.NextBool(5)) {
+		shop[nextSlot++] = ItemID.EmeraldStaff;
+	}
+	if (Condition.NpcIsPresent(NPCID.Nurse).IsMet() && Main.rand.NextBool(2)) {
+		shop[nextSlot++] = ItemID.HealingPotion;
+	}
+}
+
+```
 
 # Happiness
 
