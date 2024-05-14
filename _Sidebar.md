@@ -14,7 +14,7 @@
 * [Profile](Profile)
 * [Gore](Gore)
 * [Misc](Misc)
-* [Editing Vanilla NPCs with Global NPC](Editing-Vanilla-NPCs-with-Global-NPC)
+* [Editing Vanilla NPCs with Global NPC](Editing Vanilla NPCs with GlobalNPC)
 
 ## Intermediate Guides
 
