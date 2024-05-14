@@ -1,6 +1,6 @@
 Your Town NPC needs a sprite in order to be seen! Unlike player sprites, Town NPC sprites are a little more flexible. Still, there are some things you should follow.
 
-This guide may say sprite or texture interchangeably. While there technically a difference, this guide does not differentiate between the two terms.
+This guide may say sprite or texture interchangeably. While there is technically a difference, this guide does not differentiate between the two terms.
 
 ## Design
 The design of your Town NPC can be almost whatever you want.
