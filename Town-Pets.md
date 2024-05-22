@@ -4,31 +4,21 @@ This example is a clone of the Town Cat. I highly recommend you use any of the e
 		
 # Pet Sprites
 		
-As mentioned right above, I highly recommend basing your sprites off of the existing Town Pets or Slimes. Here are the sprites that are used in this example. Note that `TutorialTownPet` and `TutorialTownPet_0` are the same sprite. The non number one is needed for autoloading the texture, and the numbered one is actually used by the ITownNPCProfile. (Technically you could write the code in a way that you don't need both.)
+As mentioned right above, I highly recommend basing your sprites off of the existing Town Pets or Slimes. Here are the sprites that are used in this example. The non-number sprites are used for autoloading and are "variant 0".
 		
 This Town Pet has 5 variants
 		
-`TutorialTownPet` ![TutorialTownPet](https://gist.github.com/assets/11262234/6f33301c-c3ce-4e1f-baf9-5fc59f558cd7)
-		
-`TutorialTownPet_0` ![TutorialTownPet_0](https://gist.github.com/assets/11262234/33f51134-f855-44c0-87c3-1ac3cec8021e)
+`TutorialTownPet` ![TutorialTownPet](https://github.com/Rijam/TownNPCGuide/assets/11262234/9424f553-a27f-4e3d-abd6-76b75184e82e)
+`TutorialTownPet_1` ![TutorialTownPet_1](https://github.com/Rijam/TownNPCGuide/assets/11262234/20edbe49-0c80-47d1-b646-d012bdbe9f66)
+`TutorialTownPet_2` ![TutorialTownPet_2](https://github.com/Rijam/TownNPCGuide/assets/11262234/44db479d-2850-4e02-9c0f-adcf38aa4108)
+`TutorialTownPet_3` ![TutorialTownPet_3](https://github.com/Rijam/TownNPCGuide/assets/11262234/fdadd4a2-299b-47fe-801a-502f2e52e383)
+`TutorialTownPet_4` ![TutorialTownPet_4](https://github.com/Rijam/TownNPCGuide/assets/11262234/d1de0865-7012-47e0-af24-f09bfef2265c)
 
-`TutorialTownPet_1` ![TutorialTownPet_1](https://gist.github.com/assets/11262234/2caa59f5-ad3f-4d35-b12f-14bcba6859a0)
-
-`TutorialTownPet_1_Head` ![TutorialTownPet_1_Head](https://gist.github.com/assets/11262234/59aad10d-7df8-42eb-88d2-c897769cce1d)
-
-`TutorialTownPet_2` ![TutorialTownPet_2](https://gist.github.com/assets/11262234/a439b353-421a-4501-91d9-fdfb25da30d2)
-
-`TutorialTownPet_2_Head` ![TutorialTownPet_2_Head](https://gist.github.com/assets/11262234/fd04d779-13f3-469f-bf1e-0fa2693043b8)
-
-`TutorialTownPet_3` ![TutorialTownPet_3](https://gist.github.com/assets/11262234/1032ebf6-cf10-4684-89eb-3c735f3ef177)
-
-`TutorialTownPet_3_Head` ![TutorialTownPet_3_Head](https://gist.github.com/assets/11262234/24731bff-4383-402d-bde4-0f3526d6b85f)
-
-`TutorialTownPet_4` ![TutorialTownPet_4](https://gist.github.com/assets/11262234/1b2efc8f-63c7-4ed8-b49d-b997a0b42391)
-
-`TutorialTownPet_4_Head` ![TutorialTownPet_4_Head](https://gist.github.com/assets/11262234/16d0af17-4981-4097-99e0-df6a076d7516)
-
-`TutorialTownPet_Head` ![TutorialTownPet_Head](https://gist.github.com/assets/11262234/7521a4c8-7e02-4f49-b524-361c70f4ceb1)
+`TutorialTownPet_Head` ![TutorialTownPet_Head](https://github.com/Rijam/TownNPCGuide/assets/11262234/00e50334-698d-4ab0-91f8-77439ed0c95a)
+`TutorialTownPet_1_Head` ![TutorialTownPet_1_Head](https://github.com/Rijam/TownNPCGuide/assets/11262234/30e72971-1b59-4c8d-ae76-66efbd8c229a)
+`TutorialTownPet_2_Head` ![TutorialTownPet_2_Head](https://github.com/Rijam/TownNPCGuide/assets/11262234/f83c28fd-73ba-4065-8d49-b1245a84a192)
+`TutorialTownPet_3_Head` ![TutorialTownPet_3_Head](https://github.com/Rijam/TownNPCGuide/assets/11262234/00b2bc2d-ea8b-4e52-a168-a9e07b5c085d)
+`TutorialTownPet_4_Head` ![TutorialTownPet_4_Head](https://github.com/Rijam/TownNPCGuide/assets/11262234/f3053d6c-a8ea-4bd3-8e5a-6d4fdede86e9)
 
 # ModSystem World Bool
 		
@@ -269,11 +259,16 @@ Vanilla Town Pets use `Profiles.VariantNPCProfile()` to define all of their vari
 ```cs
 public class TutorialTownPetProfile : ITownNPCProfile
 {
-	// Some helper strings so we don't have to type the same things multiple times.
-	// This assumes that your name this class the class name of your Town NPC + Profile.
-	private string Namespace => GetType().Namespace.Replace('.', '/');
-	private string NPCName => (GetType().Name.Split("Profile")[0]).Replace('.', '/');
-	private string FilePath => (Namespace + "/" + NPCName);
+	private static readonly string filePath = "TownNPCGuide/Content/NPCs/TownNPCs/TownPets/TutorialTownPet";
+
+	// Load all of our textures only one time during mod load time.
+	private readonly Asset<Texture2D> variant0 = ModContent.Request<Texture2D>(filePath);
+	private readonly Asset<Texture2D> variant1 = ModContent.Request<Texture2D>($"{filePath}_1");
+	private readonly Asset<Texture2D> variant2 = ModContent.Request<Texture2D>($"{filePath}_2");
+	private readonly Asset<Texture2D> variant3 = ModContent.Request<Texture2D>($"{filePath}_3");
+	private readonly Asset<Texture2D> variant4 = ModContent.Request<Texture2D>($"{filePath}_4");
+	private readonly int headIndex0 = ModContent.GetModHeadSlot($"{filePath}_Head");
+
 
 	public int RollVariation()
 	{
@@ -284,7 +279,7 @@ public class TutorialTownPetProfile : ITownNPCProfile
 		// if (random == 1) {
 		//	random = 5; // So variation 1 becomes number 5.
 		// }
-	
+
 		return random;
 	}
 
@@ -292,19 +287,27 @@ public class TutorialTownPetProfile : ITownNPCProfile
 
 	public Asset<Texture2D> GetTextureNPCShouldUse(NPC npc)
 	{
-		return ModContent.Request<Texture2D>(FilePath + "_" + npc.townNpcVariationIndex);
+		return npc.townNpcVariationIndex switch
+		{
+			0 => variant0,
+			1 => variant1, // Will be the Shimmered variant if your NPC has a shimmer variant.
+			2 => variant2,
+			3 => variant3,
+			4 => variant4,
+			_ => variant0
+		};
 	}
 
 	public int GetHeadTextureIndex(NPC npc)
 	{
 		return npc.townNpcVariationIndex switch
 		{
-			0 => ModContent.GetModHeadSlot(FilePath + "_Head"),
+			0 => headIndex0,
 			1 => TutorialTownPet.HeadIndex1, // Will be the Shimmered variant if your NPC has a shimmer variant.
 			2 => TutorialTownPet.HeadIndex2,
 			3 => TutorialTownPet.HeadIndex3,
 			4 => TutorialTownPet.HeadIndex4,
-			_ => ModContent.GetModHeadSlot(FilePath + "_Head")
+			_ => headIndex0
 		};
 	}
 }
@@ -312,7 +315,7 @@ public class TutorialTownPetProfile : ITownNPCProfile
 
 # Pet License
 	
-Now onto our Pet License item. ![TutorialTownPetLicense](https://gist.github.com/assets/11262234/8fa969e2-c877-4f1d-ad49-07c9112dcbd8)
+Now onto our Pet License item. ![TutorialTownPetLicense](https://github.com/Rijam/TownNPCGuide/assets/11262234/35b6c834-7a01-4028-8865-f11dfa2afeec)
 
 ```cs
 public class TutorialTownPetLicense : ModItem
