@@ -487,5 +487,5 @@ Shifting the drawing of the Town Pet up when sitting on chairs opens other cans 
 
 ***
 * Previous page: [AI](AI)
-* Next page: [Conclusion](Conclusion)
+* Home: [Home](https://github.com/Rijam/TownNPCGuide/wiki)
 ***
