@@ -68,8 +68,8 @@ You can create any item you want to use as your currency. In this example we'll 
 
 This example will use these sprites for the items:
 	
-![TutorialCurrencyCoin](https://github-production-user-asset-6210df.s3.amazonaws.com/11262234/316222253-93580243-0400-4a21-9eaf-cbedd5ab7140.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240328%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240328T154839Z&X-Amz-Expires=300&X-Amz-Signature=cb427dc3aafae23915c6a0711f9ab46a345bc2dbf92167a1106bda6d2e65205e&X-Amz-SignedHeaders=host&actor_id=0&key_id=0&repo_id=0)
-![TutorialCurrencyCoin_Animated](https://github-production-user-asset-6210df.s3.amazonaws.com/11262234/316222257-882e3b42-24ee-4ade-802f-5a2d34c562cf.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240328%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240328T154854Z&X-Amz-Expires=300&X-Amz-Signature=0c97661d7ac355c27faa06ff2bcb84720339994b7c51401cc577b0aac2260c09&X-Amz-SignedHeaders=host&actor_id=0&key_id=0&repo_id=0)
+![TutorialCurrencyCoin](https://github.com/Rijam/TownNPCGuide/assets/11262234/c72ca889-c70a-4e4f-b619-45ce371bb41b)
+![TutorialCurrencyCoin_Animated](https://github.com/Rijam/TownNPCGuide/assets/11262234/791ae57a-fdf9-4238-bca4-c4ed7ef0f4b6)
 
 The first one is the texture that will autoloaded by tModLoader.
 
@@ -329,7 +329,8 @@ public class VirtualCurrency : CustomCurrencySingleCoin
 
 The reason we add one to `CombineStacks()` is because we want the currency to show up in the Savings list, even if we have 0. If we do have 0, though, the balance won't show up. Adding 1 ensures that the `CombineStacks()` value never reports 0 (unless you make it so you can go into dept or something) and so the Savings list always shows up. We correct the additional count in `DrawSavingsMoney()`. Don't worry about this affecting the real balance, that is stored in your ModPlayer class which we aren't changing here.
 
-Even though we don't have an item for our currency, we still want a currency icon that shows up in the Savings list. So, we load a texture that is stored in our mod class. ![VirtualCurrencyCoin](https://github-production-user-asset-6210df.s3.amazonaws.com/11262234/316223711-be86f087-b545-48a6-96ee-6dccaf6e0332.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240328%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240328T154603Z&X-Amz-Expires=300&X-Amz-Signature=d6899b9ddc5596a04728684c14dc7255a6c6bc9234242d56ea484022e6006907&X-Amz-SignedHeaders=host&actor_id=0&key_id=0&repo_id=0)
+Even though we don't have an item for our currency, we still want a currency icon that shows up in the Savings list. So, we load a texture that is stored in our mod class. ![VirtualCurrencyCoin](https://github.com/Rijam/TownNPCGuide/assets/11262234/cb9d6fda-7465-4d5c-a346-37db7ea4895d)
+
 
 `TryPurchasing()` is where our purchasing logic is. The default logic for `CustomCurrencySingleCoin` is very complex because it checks for items in the players inventories and all of their banks. But since our currency is virtual, we don't need such complex logic.
 
