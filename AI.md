@@ -54,5 +54,5 @@ public override void PostAI() {
 
 ***
 * Previous page: [Emote Location](Emote-Location)
-* Next page: [Town Pets](Town-Pets)
+* Next page: [Home](https://github.com/Rijam/TownNPCGuide/wiki)
 ***
