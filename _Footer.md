@@ -26,6 +26,7 @@
 * [Preferred Emotes](Preferred-Emotes)
 * [Rescuable Town NPC](Rescuable-Town-NPC)
 * [Custom Currencies](Custom-Currencies)
+* [Town Pets](Town-Pets)
 
 </details>
 
@@ -37,6 +38,5 @@
 * [Drawing](Drawing)
 * [Emote Location](Emote-Location)
 * [AI](AI)
-* [Town Pets](Town-Pets)
 
 </details>
