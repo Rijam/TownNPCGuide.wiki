@@ -36,7 +36,6 @@
 * [Advanced Shop](Advanced-Shop)
 * [ITownNPCProfile](ITownNPCProfile)
 * [Drawing](Drawing)
-* [Emote Location](Emote-Location)
 * [AI](AI)
 
 </details>
