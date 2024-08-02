@@ -311,6 +311,8 @@ Some of the important differences are:
 * `NPCID.Sets.IsTownPet[Type] = true` This will tell the game that your NPC is a Town Pet.
 * `NPCID.Sets.CannotSitOnFurniture[Type] = true` Town Cats can sit on furniture, but Town Dogs, Town Bunnies, and Town Slimes cannot.
 * `NPCID.Sets.TownNPCBestiaryPriority.Add(Type)` Groups your NPC with the other Town NPCs.
+* `NPCID.Sets.PlayerDistanceWhilePetting[Type]` changes how far away the player stands from the Town Pet while petting them
+* `NPCID.Sets.IsPetSmallForPetting[Type]` If false, the player's arm will be angled up while petting. If true, the player's arm will be angled down.
 * `NPC.housingCategory = 1` This tells the game that this NPC can share homes with other Town NPCs, like the other Town Pets.
 	
 Vanilla Town Pets do not have Shimmer variants. If you decide to make it so your Town Pet has a Shimmer variant, keep in mind that variant 1 will be the Shimmer variant. More on this in the ITownNPCProfile section. 
