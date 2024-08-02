@@ -136,6 +136,8 @@ public class TutorialTownPet : ModNPC
 		NPCID.Sets.IsTownPet[Type] = true; // Our NPC is a Town Pet
 		NPCID.Sets.CannotSitOnFurniture[Type] = false; // True by default, but Town Cats can sit on furniture.
 		NPCID.Sets.TownNPCBestiaryPriority.Add(Type); // Puts our NPC with all of the other Town NPCs.
+		NPCID.Sets.PlayerDistanceWhilePetting[Type] = 28; // Distance the player stands from the Town Pet to pet.
+		NPCID.Sets.IsPetSmallForPetting[Type] = true; // Arm is angled down while petting.
 
 		// Influences how the NPC looks in the Bestiary
 		NPCID.Sets.NPCBestiaryDrawModifiers drawModifiers = new()
@@ -242,6 +244,63 @@ public class TutorialTownPet : ModNPC
 	public override bool CanGoToStatue(bool toKingStatue)
 	{
 		return false; // Don't go to King or Queen statues. (Default is false so this technically isn't needed.)
+	}
+	
+	public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
+	{
+		if (NPC.ai[0] == 5f) { // Sitting in a chair.
+			position.Y -= 18f; // Move upwards.
+		}
+	}
+
+	public override bool PreAI()
+	{
+		if (NPC.ai[0] == 5f) { // Move up visually while sitting in a chair.
+			DrawOffsetY = -10;
+		}
+		else {
+			DrawOffsetY = 0;
+		}
+		return base.PreAI();
+	}
+
+	// Town Pets don't emote by default, but if they could we could change where the emote is:
+	// public override void EmoteBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
+	// {
+	//	// Flip the emote bubble and move it.
+	//	spriteEffects = NPC.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+	//	position.X += NPC.width * NPC.direction;
+	// }
+
+	public override void PartyHatPosition(ref Vector2 position, ref SpriteEffects spriteEffects)
+	{
+		// Move the party hat forward so it is actually on the cat's head.
+		int frame = NPC.frame.Y / NPC.frame.Height;
+		int xOffset = 5;
+		switch (frame) {
+			case 19:
+			case 22:
+			case 23:
+			case 24:
+			case 25:
+			case 26:
+			case 27:
+				xOffset -= 2;
+				break;
+			case 11:
+			case 12:
+			case 13:
+			case 14:
+			case 15:
+				xOffset += 2;
+				break;
+		}
+		position.X += xOffset * NPC.spriteDirection;
+
+		// Move it up to match the location of the head when sitting in a chair.
+		if (NPC.ai[0] == 5f) {
+			position.Y += -8;
+		}
 	}
 }
 ```
@@ -387,103 +446,6 @@ public class TutorialTownPetLicense : ModItem
 ```
 	
 We need to create our own copy of `NPC.UnlockOrExchangePet()` because the vanilla one uses a NetMessage that is hardcoded to only support the vanilla Town Pets. Instead, we send our ModPacket that we defined earlier. Using the item only runs client side, so unlocking and exchanging the pet won't work. The packet is sent out to other players so that they also run the code that does the unlocking and exchanging.
-		
-# Petting Detour
-	
-Our Town Pet is complete! However, depending on the sprite of your Town Pet, you may notice that the player stands in an unideal spot when petting them and/or the angle of their arm isn't correct. The only way we can change this is to use a Detour.
-	
-Additionally, if your Town Pet is allowed to sit on chairs, you may notice that they don't actually raise up to sit at the height of the chair. We can use a Detour to fix that, too.
-	
-```cs
-public class PetDetour : ModSystem
-{
-	// The position of the player and the angle of their arm when petting is hardcoded.
-	// We can use a Detour to change it for our Town Pet.
-
-	public override void Load()
-	{
-		Terraria.On_Player.GetPettingInfo += Player_Hook_GetPettingInfo; // Load and apply our Detour.
-		Terraria.On_Main.NPCAddHeight += Main_Hook_NPCAddHeight;
-	}
-
-	private delegate void orig_Player_GetPettingInfo(Player self); // Create a delegate because the original method is private.
-
-	// Create our Detour
-	private static void Player_Hook_GetPettingInfo(Terraria.On_Player.orig_GetPettingInfo orig, Player self, int animalNpcIndex, out int targetDirection, out Vector2 playerPositionWhenPetting, out bool isPetSmall)
-	{
-		// Run the vanilla code first.
-		orig(self, animalNpcIndex, out targetDirection, out playerPositionWhenPetting, out isPetSmall);
-
-		// Vanilla code
-		/*
-		int num = 36; // <--- distance multiplier
-		isPetSmall = false;
-		switch (nPC.type)
-		{
-			case 637: // <--- Town Cat
-				isPetSmall = true;
-				num = 28;
-				break;
-			case 656:
-				isPetSmall = true;
-				num = 24;
-				break;
-			case 670:
-			case 678:
-			case 679:
-			case 680:
-			case 681:
-			case 683:
-				isPetSmall = true;
-				num = 26;
-				break;
-			case 682:
-				isPetSmall = true;
-				num = 22;
-				break;
-			case 684:
-				isPetSmall = true;
-				num = 20;
-				break;
-		}
-
-		playerPositionWhenPetting = nPC.Bottom + new Vector2(-targetDirection * num, 0f);
-		*/
-
-		// If the NPC type is our Town Pet
-		if (Main.npc[animalNpcIndex].type == ModContent.NPCType<TutorialTownPet>())
-		{
-			// Since the default distance multiplier is 36 and our Town Pet mimics the Town Cat which as a multiplier of 28,
-			// we will move the position by 8 to match.
-			// The position also depends on the width of the NPC's hitbox.
-			playerPositionWhenPetting += new Vector2(targetDirection * 8f, 0f);
-
-			// isPetSmall will make the arm angled down. Otherwise it is angled slightly up.
-			isPetSmall = true;
-		}
-	}
-
-	// Since our Town Pet can sit in chairs, we want to them to be moved up visually to match the height of the chair.
-	private static float Main_Hook_NPCAddHeight(Terraria.On_Main.orig_NPCAddHeight orig, NPC theNPC)
-	{
-		// The NPC is our Town Pet and the Town Pet is sitting.
-		if (theNPC.type == ModContent.NPCType<TutorialTownPet>() && theNPC.ai[0] == 5f)
-		{
-			// Move 14 pixels up. This matches the Town Cat.
-			return -14f * theNPC.scale;
-		}
-
-		// Otherwise, run the vanilla code.
-		return orig(theNPC);
-	}
-
-	// Still have other issues:
-	// Chat bubble when hovering over the NPC isn't shifted up when sitting. Main.DrawNPCChatBubble()
-	// Party hat isn't in the correct position. Main.DrawNPCExtras()
-}
-```
-	
-Shifting the drawing of the Town Pet up when sitting on chairs opens other cans of worms. Now the chat bubble when hovering over the Town Pet isn't shifted up either. You may also notice that the party hat is not really in the correct spot ever. Unfortunately, both of those issues are much more difficult to fix. The way to adjust them are in `Main.DrawNPCChatBubble()` and `Main.DrawNPCExtras()` respectively and would require IL Edits to change them.
 
 ***
 * Previous page: [AI](AI)
