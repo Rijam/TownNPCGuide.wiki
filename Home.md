@@ -74,7 +74,6 @@ Welcome to the TownNPCGuide wiki!
 * [Advanced Shop](Advanced-Shop)
 * [ITownNPCProfile](ITownNPCProfile)
 * [Drawing](Drawing)
-* [Emote Location](Emote-Location)
 * [AI](AI)
 
 This guide was originally written as a GitHub Gist and has been migrated to this wiki. View the Gist here: https://gist.github.com/Rijam/c67eb86eb3aef9db7ac474ad5ef7dfba
