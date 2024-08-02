@@ -58,6 +58,13 @@ Welcome to the TownNPCGuide wiki!
     * [Currency Class](Custom-Currencies#currency-class)
   * [Virtual Currency](Custom-Currencies#virtual-currency)
   * [Using the Currencies in a Shop](Custom-Currencies#using-the-currencies-in-a-Shop)
+* [Town Pets](Town-Pets)
+  * [Pet Sprites](Town-Pets#pet-sprites)
+  * [ModSystem World Bool](Town-Pets#modsystem-world-bool)
+  * [Exchange ModPacket](Town-Pets#exchange-modpacket)
+  * [Pet Class](Town-Pets#pet-Class)
+  * [Pet ITownNPCProfile](Town-Pets#pet-itownnpcprofile)
+  * [Pet License](Town-Pets#pet-license)
 
 ### Advanced Guides
 * [Cross Mod Things](Cross-Mod-Things)
@@ -69,13 +76,5 @@ Welcome to the TownNPCGuide wiki!
 * [Drawing](Drawing)
 * [Emote Location](Emote-Location)
 * [AI](AI)
-* [Town Pets](Town-Pets)
-  * [Pet Sprites](Town-Pets#pet-sprites)
-  * [ModSystem World Bool](Town-Pets#modsystem-world-bool)
-  * [Exchange ModPacket](Town-Pets#exchange-modpacket)
-  * [Pet Class](Town-Pets#pet-Class)
-  * [Pet ITownNPCProfile](Town-Pets#pet-itownnpcprofile)
-  * [Pet License](Town-Pets#pet-license)
-  * [Petting Detour](Town-Pets#petting-detour)
 
 This guide was originally written as a GitHub Gist and has been migrated to this wiki. View the Gist here: https://gist.github.com/Rijam/c67eb86eb3aef9db7ac474ad5ef7dfba
