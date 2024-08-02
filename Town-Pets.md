@@ -449,5 +449,5 @@ We need to create our own copy of `NPC.UnlockOrExchangePet()` because the vanill
 
 ***
 * Previous page: [Custom Currencies](Custom-Currencies)
-* Home: [Cross Mod Things](Cross-Mod-Things)
+* Next page: [Cross Mod Things](Cross-Mod-Things)
 ***
