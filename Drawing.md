@@ -32,5 +32,5 @@ public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color 
 
 ***
 * Previous page: [ITownNPCProfile](ITownNPCProfile)
-* Next page: [Emote Location](Emote-Location)
+* Next page: [AI](AI)
 ***
