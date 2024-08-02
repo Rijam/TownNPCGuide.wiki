@@ -67,6 +67,6 @@ if (ModLoader.TryGetMod("ExampleMod", out Mod exampleMod)) {
 ```
 
 ***
-* Previous page: [Custom Currencies](Custom-Currencies)
+* Previous page: [Town Pets](Town-Pets)
 * Next page: [Advanced Shop](Advanced-Shop)
 ***
