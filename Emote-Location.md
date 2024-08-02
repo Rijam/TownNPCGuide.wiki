@@ -1,3 +1,7 @@
+***
+**Obsolete**: tModLoader now has a native hook for changing the emote location along with the chat bubble location! Use `ModNPC.EmoteBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)` or `GlobalNPC.EmoteBubblePosition(NPC npc, ref Vector2 position, ref SpriteEffects spriteEffects)`
+***
+
 We can change the location that the emote will appear on our Town NPC. This may be desirable if your Town NPC is a different size than the standard player size. To do this, we need to use a **Detour**. This is an advanced technique, make sure you read [about Detours here](https://github.com/tModLoader/tModLoader/wiki/Advanced-Detouring-Guide). tModLoader does not have a built in hook for this that we can override, so a detour is necessary.
 		
 ```cs
@@ -33,6 +37,5 @@ private static Vector2 EmoteBubble_Hook_GetPosition(Terraria.GameContent.UI.On_E
 ```
 
 ***
-* Previous page: [Drawing](Drawing)
-* Next page: [AI](AI)
+* Home: [Home](https://github.com/Rijam/TownNPCGuide/wiki)
 ***
