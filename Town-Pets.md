@@ -448,6 +448,6 @@ public class TutorialTownPetLicense : ModItem
 We need to create our own copy of `NPC.UnlockOrExchangePet()` because the vanilla one uses a NetMessage that is hardcoded to only support the vanilla Town Pets. Instead, we send our ModPacket that we defined earlier. Using the item only runs client side, so unlocking and exchanging the pet won't work. The packet is sent out to other players so that they also run the code that does the unlocking and exchanging.
 
 ***
-* Previous page: [AI](AI)
-* Home: [Home](https://github.com/Rijam/TownNPCGuide/wiki)
+* Previous page: [Custom Currencies](Custom-Currencies)
+* Home: [Cross Mod Things](Cross-Mod-Things)
 ***
