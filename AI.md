@@ -53,6 +53,6 @@ public override void PostAI() {
 ```
 
 ***
-* Previous page: [Emote Location](Emote-Location)
+* Previous page: [Drawing](Drawing)
 * Next page: [Home](https://github.com/Rijam/TownNPCGuide/wiki)
 ***
