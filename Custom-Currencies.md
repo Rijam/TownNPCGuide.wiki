@@ -363,5 +363,5 @@ npcShop.Add(new Item(ItemID.EchoBlock) { shopSpecialCurrency = VirtualCurrency.V
 
 ***
 * Previous page: [Rescuable Town NPC](Rescuable-Town-NPC)
-* Next page: [Cross Mod Things](Cross-Mod-Things)
+* Next page: [Town Pets](Town-Pets)
 ***
