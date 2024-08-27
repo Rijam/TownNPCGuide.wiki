@@ -48,37 +48,38 @@ If the Party Hat isn't sitting at the correct height between frames, we can also
 * Group 5: Used by Town Dog.
 * Group 6: Used by Town Bunny.
 * Group 7: Used by all Town Slimes.
+* Group 8: No offsets. Added by tModLoader.
 	
-| Frame | Group 0 | Group 1 | Group 2 | Group 3 | Group 4 | Group 5 | Group 6 | Group 7
-| :--   | :--     | :--     | :--     | :--     | :--     | :--     | :--     | :--     
-| 0     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | 0
-| 1     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | -2
-| 2     | 0       | 0       | 0       | -2      | 0       | 0       | -2      | 0
-| 3     | -2      | -2      | -2      | 0       | 0       | 0       | -4      | -2
-| 4     | -2      | -2      | -2      | 0       | 0       | 0       | -4      | -4
-| 5     | -2      | -2      | -2      | 0       | 0       | 0       | -2      | -6
-| 6     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | -4
-| 7     | 0       | 0       | 0       | -2      | 0       | 0       | -2      | -2
-| 8     | 0       | 0       | -2      | -2      | 0       | -2      | 0       | 0
-| 9     | 0       | -2      | -2      | -2      | 0       | -2      | 0       | 0
-| 10    | -2      | -2      | -2      | 0       | 2       | -2      | 2       | 2
-| 11    | -2      | -2      | -2      | 0       | 2       | 0       | 4       | 2
-| 12    | -2      | 0       | 0       | 0       | 4       | 0       | 6       | 4
-| 13    | 0       | 0       | 0       | 0       | 6       | -2      | 4       | 2
-| 14    | 0       | 0       | 0       | -2      | 4       | -2      | 2       |
-| 15    | 0       | 0       | 0       | -2      | 2       | 0       | 0       |
-| 16    | 0       | 0       | 0       | 0       | 2       | 0       | -2      |
-| 17    | 0       | 0       | 0       | 0       | -2      | 4       | -4      |
-| 18    | 0       | 0       | 0       | 0       | -4      | 6       | -6      |
-| 19    | 0       | 0       | 0       | 0       | -6      | 6       | -6      |
-| 20    | 0       | 0       | 0       | 0       | -4      | 6       | -6      |
-| 21    | 0       | 0       | 0       | 0       | -2      | 6       | -6      |
-| 22    | 0       | 0       | 0       |         | -4      | 4       | -6      |
-| 23    | 0       | 0       | 0       |         | -4      | 4       | -6      |
-| 24    | 0       | 0       | 0       |         | -6      | 4       | -6      |
-| 25    | 0       |         |         |         | -6      | 4       | -4      |
-| 26    |         |         |         |         | -6      | 4       | -2      |
-| 27    |         |         |         |         | -4      | 4       |         |
+| Frame | Group 0 | Group 1 | Group 2 | Group 3 | Group 4 | Group 5 | Group 6 | Group 7 | Group 8
+| :--   | :--     | :--     | :--     | :--     | :--     | :--     | :--     | :--     | :--
+| 0     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | 0       | 0
+| 1     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | -2      |
+| 2     | 0       | 0       | 0       | -2      | 0       | 0       | -2      | 0       |
+| 3     | -2      | -2      | -2      | 0       | 0       | 0       | -4      | -2      |
+| 4     | -2      | -2      | -2      | 0       | 0       | 0       | -4      | -4      |
+| 5     | -2      | -2      | -2      | 0       | 0       | 0       | -2      | -6      |
+| 6     | 0       | 0       | 0       | 0       | 0       | 0       | 0       | -4      |
+| 7     | 0       | 0       | 0       | -2      | 0       | 0       | -2      | -2      |
+| 8     | 0       | 0       | -2      | -2      | 0       | -2      | 0       | 0       |
+| 9     | 0       | -2      | -2      | -2      | 0       | -2      | 0       | 0       |
+| 10    | -2      | -2      | -2      | 0       | 2       | -2      | 2       | 2       |
+| 11    | -2      | -2      | -2      | 0       | 2       | 0       | 4       | 2       |
+| 12    | -2      | 0       | 0       | 0       | 4       | 0       | 6       | 4       |
+| 13    | 0       | 0       | 0       | 0       | 6       | -2      | 4       | 2       |
+| 14    | 0       | 0       | 0       | -2      | 4       | -2      | 2       |         |
+| 15    | 0       | 0       | 0       | -2      | 2       | 0       | 0       |         |
+| 16    | 0       | 0       | 0       | 0       | 2       | 0       | -2      |         |
+| 17    | 0       | 0       | 0       | 0       | -2      | 4       | -4      |         |
+| 18    | 0       | 0       | 0       | 0       | -4      | 6       | -6      |         |
+| 19    | 0       | 0       | 0       | 0       | -6      | 6       | -6      |         |
+| 20    | 0       | 0       | 0       | 0       | -4      | 6       | -6      |         |
+| 21    | 0       | 0       | 0       | 0       | -2      | 6       | -6      |         |
+| 22    | 0       | 0       | 0       |         | -4      | 4       | -6      |         |
+| 23    | 0       | 0       | 0       |         | -4      | 4       | -6      |         |
+| 24    | 0       | 0       | 0       |         | -6      | 4       | -6      |         |
+| 25    | 0       |         |         |         | -6      | 4       | -4      |         |
+| 26    |         |         |         |         | -6      | 4       | -2      |         |
+| 27    |         |         |         |         | -4      | 4       |         |         |
 
 The measurement is in pixels and remember that negative Y values are up.
 	
@@ -95,6 +96,33 @@ The width and height of the frames here are the "standard" width and height. The
 ![FramingGroup7](https://user-images.githubusercontent.com/11262234/261497199-697dad6a-00cd-4a51-a4eb-92bcd567ff71.png)
 
 </blockquote></details>
+
+For even more control, `ModNPC.PartyHatPosition(ref Vector2 position, ref SpriteEffects spriteEffects)` or `GlobalNPC.PartyHatPosition(NPC npc, ref Vector2 position, ref SpriteEffects spriteEffects)` can be used to adjust the position of the party hat and direction it is drawn for each frame.
+
+<details><summary>Here is an example of using ModNPC.PartyHatPosition **Click to Expand**</summary>
+
+```cs
+public override void PartyHatPosition(ref Vector2 position, ref SpriteEffects spriteEffects) {
+	spriteEffects = npc.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None; // Flip the party hat.
+	
+	position.X += 4 * npc.spriteDirection; // Move the party hat right or left at all times.
+
+	int frame = NPC.frame.Y / NPC.frame.Height; // Get the current frame of the NPC.
+	switch (frame) {
+		case 12:
+			position.Y += 2; // Move the party hat down 2 pixels when on frame 12
+			break;
+		case 18: // Sitting frame
+			// Don't adjust the position any more
+			break;
+		default:
+			position.Y += 4 // If not frame 12 or 18, move the party hat down 4 pixels.
+			break;
+	}
+}
+```
+
+</details>
 	
 # Drop an item on death
 
