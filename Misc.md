@@ -180,6 +180,8 @@ The `CanChat()` determines whether the Town NPC can be talked to. If `NPC.townNP
 
 `NPC.IsShimmerVariant` is a getter that will tell you if the Town NPC is in its Shimmer variant. `NPC.townNpcVariationIndex` is also used to determine if the NPC is in its Shimmer varient. An index of 1 will always be "Shimmered", even if that variable is set manually and not by dunking the Town NPC in Shimmer.
 
+`NPCID.Sets.IsTownChild[]` can be set to true to tell the game the Town NPC is a child like the Angler and Princess. Their death messages will say they left, and they will vanish in a puff of smoke.
+
 ***
 * Previous page: [Gore](Gore)
 * Next page: [Editing Vanilla NPCs with GlobalNPC](Editing-Vanilla-NPCs-with-GlobalNPC)
