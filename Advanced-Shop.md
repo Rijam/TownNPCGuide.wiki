@@ -27,6 +27,8 @@ public override void AddShops() {
 
 	npcShop2.Add(ItemID.DD2BallistraTowerT1Popper, Condition.DownedOldOnesArmyAny);
 	npcShop2.GetEntry(ItemID.DD2BallistraTowerT1Popper).ReserveSlot(); // We reserve this slot it always appear here.
+
+	npcShop2.Register();
 }
 ```
 
@@ -68,12 +70,6 @@ public override void ModifyActiveShop(string shopName, Item[] items) {
 		if (items[i] is null) {
 			items[i] = new Item(ItemID.TeleportationPylonVictory);
 			break;
-		}
-	}
-
-	// Here is an example adding an item to the last slot of the shop.
-	items[^1] = new Item(ItemID.PoopBlock) { shopCustomPrice = Item.buyPrice(platinum: 1) };
-}			break;
 		}
 	}
 
