@@ -17,7 +17,8 @@ Welcome to the TownNPCGuide wiki!
   * [Specific Housing Requirements](Spawn-Condition#specific-housing-requirements)
 * [Names](Names)
 * [Chat](Chat)
-* [Buttons](Buttons)
+* [Buttons](Buttons-(Pre‐1.4.5)) *(Pre-1.4.5)*
+* [Buttons](Buttons) *(1.4.5)*
 * [Shop](Shop)
 * [Attacking](Attacking)
   * [Throwing](Attacking#throwing)
@@ -31,6 +32,10 @@ Welcome to the TownNPCGuide wiki!
   * [Localization](Happiness#localization)
   * [Limitations with the Happiness system](Happiness#limitations-with-the-happiness-system)
 * [Profile](Profile)
+* [Portraits](Portraits) *(1.4.5 only)*
+  * [Detailed Portrait Sprites](Portraits#detailed-portrait-sprites)
+  * [Detailed Portrait Code](Portraits#detailed-portrait-code)
+  * [Profile and Retro Portraits](Portraits#profile-and-retro-portraits)
 * [Gore](Gore)
 * [Misc](Misc)
   * [Teleport to King or Queen Statue](Misc#teleport-to-king-or-queen-statue)
@@ -51,6 +56,7 @@ Welcome to the TownNPCGuide wiki!
   * [Emote Code](Mod-Emote#emote-code)
 * [Preferred Emotes](Preferred-Emotes)
 * [Rescuable Town NPC](Rescuable-Town-NPC)
+* [Custom Chat Buttons](Custom-Chat-Buttons) *(1.4.5 only)*
 * [Custom Currencies](Custom-Currencies)
   * [Vanilla Item as Currency](Custom-Currencies#vanilla-item-as-currency)
   * [Custom Item as Currency](Custom-Currencies#custom-item-as-currency)
