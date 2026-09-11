@@ -67,6 +67,31 @@ public override void GetChat(NPC npc, ref string chat) {
 }
 ```
 
+# Buttons
+***
+**This section was created for 1.4.5 tModLoader and describes content that is not currently available in the stable version of tModLoader.**
+***
+
+As of 1.4.5, we can also register additional [buttons](Buttons) with GlobalNPC using the `RegisterChatButtons(NPC npc, NPCInteractionList interactions)`.
+
+```cs
+// Here we are adding a new button to an NPC.
+// See Example Mod GlobalNPCInteractions for more examples:
+// https://github.com/tModLoader/tModLoader/blob/1.4.5/ExampleMod/Common/GlobalNPCs/GobalNPCInteractions.cs
+public override void RegisterChatButtons(NPC npc, NPCInteractionList interactions)
+{
+	if (npc.type == NPCID.Angler)
+	{
+		// The Angler will now also have the Merchant's shop.
+		interactions.InsertBefore(NPCInteractions.Shop("Terraria/Merchant/Shop", "Shop"), NPCInteractionDatabase.CloseButton);
+
+		// Find a button and disable it.
+		interactions.Disable(interactions.Interactions.OfType<NPCInteractions.Actions.AnglerQuest>().FirstOrDefault());
+		interactions.Disable(NPCInteractionDatabase.CloseButton);
+	}
+}
+```  
+
 # Shop
 
 We can easily edit existing shops with `ModifyShop()`. You can check `shop.NpcType` for the NPC that the shop is assigned to. `shop.Name` will also be the internal name of the shop. All of the vanilla shop names are `"Shop"` except for the Painter's Decor shop which is named `"Decor"`.
@@ -105,6 +130,8 @@ public override void SetupTravelShop(int[] shop, ref int nextSlot) {
 }
 
 ```
+
+*1.4.5 ONLY*: For assigning new shops to existing Town NPCs, see [Advanced Shop](Advanced-Shop).
 
 # Happiness
 
