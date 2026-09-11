@@ -6,12 +6,14 @@
 * [Spawn Condition](Spawn-Condition)
 * [Names](Names)
 * [Chat](Chat)
-* [Buttons](Buttons)
+* [Buttons](Buttons-(Pre‐1.4.5)) *(Pre-1.4.5)*
+* [Buttons](Buttons) *(1.4.5)*
 * [Shop](Shop)
 * [Attacking](Attacking)
 * [Bestiary](Bestiary)
 * [Happiness](Happiness)
 * [Profile](Profile)
+* [Portraits](Portraits) *(1.4.5 only)*
 * [Gore](Gore)
 * [Misc](Misc)
 * [Editing Vanilla NPCs with Global NPC](Editing-Vanilla-NPCs-with-GlobalNPC)
@@ -23,6 +25,7 @@
 * [Mod Emote](Mod-Emote)
 * [Preferred Emotes](Preferred-Emotes)
 * [Rescuable Town NPC](Rescuable-Town-NPC)
+* [Custom Chat Buttons](Custom-Chat-Buttons) *(1.4.5 only)*
 * [Custom Currencies](Custom-Currencies)
 * [Town Pets](Town-Pets)
 
