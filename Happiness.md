@@ -84,6 +84,8 @@ Mods: {
 }
 ```
 
+*1.4.5 ONLY*: Town NPCs who are homeless have a new "Housing" button that displays their "NoHome" dialogue as well as a hint on what valid housing is. The hint text can be customized through the localization file. If the key `Mods.ModName.NPCs.NPCName.HousingText.HousingRequirements` exists, it will automatically be used over the default text. The `Mods.{ModName}.NPCs.{ModNPCName}.TownNPCMood.NoHome` localization key will now be generated for town pets as well.
+
 # Limitations with the Happiness system
 
 As customizable the Happiness system may seem, there are many limitations and things that can't be done (without detouring or IL editing).
@@ -115,6 +117,10 @@ Adding affection for NPCs that are not considered Town NPCs will have no effect.
 
 ## Happiness Dialogue
 
+***
+**This section applies only for 1.4.3 and 1.4.4 tModLoader.**
+***
+
 The dialogue that appears when clicking the Happiness button is very limited. Everything is general, which means you can't give different biomes or Town NPCs of the same affection level different quotes.
 
 Example: Your Town NPC *likes* both the Guide and Merchant and you want your Town NPC to say something different about each of them. That is not possible. When near the Guide or Merchant, the dialogue for both of them will the same `LikeNPC` dialogue.
@@ -122,6 +128,30 @@ Example: Your Town NPC *likes* both the Guide and Merchant and you want your Tow
 This can be seen in vanilla. The Golfer likes both the Painter and Zoologist. You might expect him to say something different for the Zoologst considering they are siblings, but the Golfer says "It's always fun to hang out with {NPCName}. Good people." for both the Painter and Zoologist.
 
 The only exception to this is the Princess. If your Town NPC is around the Princess, it will say the `LikeNPC_Princess` quote instead of the general `LikeNPC` quote. You might try to add other keys like "LikeNPC_Guide" in an attempt to give your Town NPC different dialogue for different Town NPCs, but this will not work.
+
+***
+**This section applies only for 1.4.5 tModLoader.**
+***
+
+As of 1.4.5 tModLoader, the above statements about happiness dialogue does not apply.
+
+* Town NPCs can now have specific happiness dialogue for other Town NPCs or biomes that work just like the previous `LikeNPC_Princess` and `Princess_LovesNPC`.
+  * For Mod NPCs, the localization keys are scoped in `Mods.{ModName}.NPCs.{ModNPCName}.TownNPCMood`
+    * `{AffectionLevel}NPC_{OtherNPCInternalName}` For specific dialogue for talking about other NPC. Other loved NPCs will use the generic `{AffectionLevel}NPC`.
+      * Example: `LoveNPC_Guide` Would be a specific dialogue for talking about the Guide. 
+      * Modded NPCs will need the full mod name as well. Example: `LoveNPC_ExampleMod/ExamplePerson`.
+    * `{AffectionLevel}Biome_{BiomeName}` For biomes.
+      * Modded Biomes will need the full name. Example: `LoveBiome_ExampleMod/ExampleSurfaceBiome`
+    * `{OtherNPCInternalName}_{AffectionLevel}sNPC` For specific dialogue when another NPC is talking about your Mod NPC.
+      * Example: `Guide_LovesNPC` Would be specific dialogue from the Guide when he is talking about your Mod NPC.
+      * Modded NPCs will need the full mod name, too.  Example: `ExampleMod/ExamplePerson_LovesNPC`.
+  * For vanilla NPCs talking about vanilla NPCs, the localization keys are scoped in `TownNPCMood_{NPCInternalName}` (outside of Mods.ModName)
+    * `{AffectionLevel}NPC_{OtherVanillaNPCInternalName}`
+	  * Example: `TownNPCMood_Guide.LikeNPC_BestiaryGirl` Would be a specific dialogue for when the Guide is talking about the Zoologist. 
+    * `{AffectionLevel}Biome_{BiomeName}` for biomes.
+  * Caveat for the Zoologist: She has two sets of happiness dialogue. A normal one and one for when she is transformed.
+    * In the ModNPC, add Transformed beforehand: `Transformed.BestiaryGirl_{AffectionLevel}NPC`
+	* For vanilla NPCs talking about vanilla NPCs, use BestiaryGirlTransformed: `TownNPCMood_BeastiaryGirlTransformed.{AffectionLevel}NPC_{OtherNPCInternalName}`
 
 ***
 * Previous page: [Bestiary](Bestiary)
