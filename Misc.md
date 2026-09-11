@@ -182,6 +182,12 @@ The `CanChat()` determines whether the Town NPC can be talked to. If `NPC.townNP
 
 `NPCID.Sets.IsTownChild[]` can be set to true to tell the game the Town NPC is a child like the Angler and Princess. Their death messages will say they left, and they will vanish in a puff of smoke.
 
+*1.4.5* `ModNPC.OnChatButtonClicked(NPCInteraction interaction)` can be used to make something happen when a chat button is clicked. The hook runs client side, so any multiplayer functionally will need to by synced with a packet.
+
+*1.4.5* `GlobalNPC.PreChatButtonClicked(NPC npc, NPCInteraction interaction)` runs before right before a chat button is clicked. Returning false will prevent the button from being clicked.
+
+*1.4.5* `GlobalNPC.OnChatButtonClicked(NPC npc, NPCInteraction interaction)` Just like the ModNPC hook.
+
 ***
 * Previous page: [Gore](Gore)
 * Next page: [Editing Vanilla NPCs with GlobalNPC](Editing-Vanilla-NPCs-with-GlobalNPC)
