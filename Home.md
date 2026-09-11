@@ -45,6 +45,7 @@ Welcome to the TownNPCGuide wiki!
   * [Other](Misc#other)
 * [Editing Vanilla NPCs with GlobalNPC](Editing-Vanilla-NPCs-with-GlobalNPC)
   * [Chat](Editing-Vanilla-NPCs-with-GlobalNPC#chat)
+  * [Buttons](Editing-Vanilla-NPCs-with-GlobalNPC#buttons) *(1.4.5 only)*
   * [Shop](Editing-Vanilla-NPCs-with-GlobalNPC#shop)
   * [Happiness](Editing-Vanilla-NPCs-with-GlobalNPC#happiness)
 
@@ -57,6 +58,13 @@ Welcome to the TownNPCGuide wiki!
 * [Preferred Emotes](Preferred-Emotes)
 * [Rescuable Town NPC](Rescuable-Town-NPC)
 * [Custom Chat Buttons](Custom-Chat-Buttons) *(1.4.5 only)*
+  * [How buttons are defined](Custom-Chat-Buttons#how-buttons-are-defined)
+  * [Vanilla pre-defined buttons](Custom-Chat-Buttons#vanilla-pre-defined-buttons)
+  * [Creating a custom button](Custom-Chat-Buttons#creating-a-custom-button)
+    * [Copy of vanilla button](Custom-Chat-Buttons#copy-of-vanilla-button)
+  * [Registering a custom button](Custom-Chat-Buttons#registering-a-custom-button)
+  * [Ordering buttons](Custom-Chat-Buttons#ordering-buttons)
+  * [Using another Town NPC's shop](Custom-Chat-Buttons#using-another-town-npcs-shop)
 * [Custom Currencies](Custom-Currencies)
   * [Vanilla Item as Currency](Custom-Currencies#vanilla-item-as-currency)
   * [Custom Item as Currency](Custom-Currencies#custom-item-as-currency)
@@ -78,6 +86,7 @@ Welcome to the TownNPCGuide wiki!
   * [Shop](Cross-Mod-Things#shop)
   * [Happiness](Cross-Mod-Things#happiness)
 * [Advanced Shop](Advanced-Shop)
+  * [Registering new shops for existing Town NPCs](Advanced-Shop#registering-new-shops-for-existing-town-npcs) *(1.4.5 preferred)*
 * [ITownNPCProfile](ITownNPCProfile)
 * [Drawing](Drawing)
 * [AI](AI)
