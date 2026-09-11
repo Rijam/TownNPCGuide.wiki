@@ -184,9 +184,71 @@ public class MyTinkererReforge : NPCInteractions.Actions.TinkererReforge
 
 ## Registering a custom button
 
+We've created our custom button; now how do we assign it to our Town NPC? It's easy! Simply use the `new` keyword and your button's class name when adding the interaction. Using the two shop example from the [Buttons](Buttons) page, we can change the second shop to use our custom shop.
+
+```cs
+public const string Shop1 = "Shop1"; // The string we assign for the first shop. We define it here so we can use the variable without having the chance to mess up typing the string.
+public const string Shop2 = "Shop2";
+
+public override void RegisterChatButtons(NPCInteractionList interactions) {
+	// Here we are registering our first shop button before the close button.
+	// Shop1 is a string field that we've defined outside of this method.
+	// Clicking this button will open the corresponding "Shop1" shop.
+	interactions.InsertBefore(NPCInteractions.Shop(Shop1), NPCInteractionDatabase.CloseButton);
+	
+	// Our second shop button will be placed before the happiness button.
+	// This button is one of our custom buttons, so we use the new keyword to create a new instance of it.
+	// Clicking this button will open the corresponding "Shop2" shop.
+	// We've also changed the display name of this button to a localization path so it can say something different.
+	interactions.InsertBefore(new OpenShopDayOnly(Shop2, "Mods.TownNPCGuide.NPCs.TutorialTownNPC.UI.SecondButton"), NPCInteractionDatabase.HappinessButton);
+
+	// Other custom buttons:
+	interactions.Append(new AwesomeifyButton());
+	interactions.Append(new ColoredButton());
+}
+```
+
 ## Ordering buttons
 
-NPCInteractionList NPCInteractionList.Entry classes
+The `interactions` parameter is `NPCInteractionList` type which gives us the ability to control the ordering of the buttons as shown before. Each time we add a button, it returns the `NPCInteractionList.Entry` instance. We can use this to order buttons in a guaranteed sequence.
+
+Our two shop example from above places the first shop button before the close button, then the second shop button before the happiness button. That would mean the order of buttons goes: "Shop", "Close", "Shop2", "Happiness", "Housing". But what if another mod adds a button to our Town NPC before the close or happiness button? Then the order could be different.
+
+Here's an example where we always want two buttons to be in sequence.
+```cs
+public override void RegisterChatButtons(NPCInteractionList interactions) {
+	// In this example, we have a Quest and a Quest Checklist button that we want to guarantee that they are next to each other in the sequence of buttons.
+	NPCInteractionList.Entry questButton = interactions.InsertBefore(new QuestButton(), NPCInteractionDatabase.HappinessButton); // Return the interaction instance
+	interactions.InsertAfter(new QuestChecklist(), questButton); // Insert after the instance we saved above.
+}
+```
+
+Here's another example where we search for a button and add another button after it.
+```cs
+public override void RegisterChatButtons(NPCInteractionList interactions) {
+	// Here we are searching for a shop button and adding another button after it.
+	NPCInteraction shopInteraction = interactions.Interactions.OfType<NPCInteractions.Actions.Shop>().FirstOrDefault();
+	interactions.InsertAfter(new AfterShopButton(), shopInteraction); // If the instance is null (aka not found), it will be added to the end of the list.
+}
+```
+
+## Using another Town NPC's shop
+
+Assigning a shop button actually assigns the full name of the shop. If we assign our shop button as "Shop" to our modded Town NPC, it will actually assign "YourMod/YourModNPC/Shop". We can take advantage of this to get shops from other Town NPCs.
+
+```cs
+public override void RegisterChatButtons(NPCInteractionList interactions) {
+	// Here we are registering shop buttons for shops from other Town NPCs
+	// For vanilla Town NPCs, use Terraria/NPCInternalName/Shop (or Decor for the Painter's second shop).
+	// For modded town NPCs, use ModName/NPCInternalName/ShopName with ShopName being the name of the shop was called in the code.
+	interactions.InsertBefore(NPCInteractions.Shop("Terraria/Painter/Shop", "Painter Shop"), NPCInteractionDatabase.HappinessButton);
+	interactions.InsertBefore(NPCInteractions.Shop("Terraria/Painter/Decor", "Painter Decor"), NPCInteractionDatabase.HappinessButton);
+	interactions.InsertBefore(NPCInteractions.Shop("TownNPCGuide/TutorialSkeletonMerchant/Shop", "Tutorial Skel Merch"), NPCInteractionDatabase.HappinessButton);
+
+	// Here is another way to add a vanilla shop.
+	interactions.InsertBefore(NPCInteractions.Shop(NPCShopDatabase.GetShopNameFromVanillaIndex(1), "VanillaShop1"), NPCInteractionDatabase.HappinessButton);
+}
+```
 
 ***
 * Previous page: [Rescuable Town NPC](Rescuable-Town-NPC)
