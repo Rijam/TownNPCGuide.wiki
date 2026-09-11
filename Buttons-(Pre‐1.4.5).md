@@ -1,3 +1,9 @@
+***
+**This page was created for 1.4.4 tModLoader.**
+
+For the 1.4.5 page, see [Buttons](Buttons)
+***
+
 We've made it so our Town NPC has dialogue, but let's give them some buttons for us to click. For this, we override the `SetChatButtons()` hook.
 
 ```cs
