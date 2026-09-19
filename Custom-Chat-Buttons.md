@@ -10,7 +10,7 @@ See the [Buttons](Buttons) page the basics on how to register buttons for your T
 
 Buttons are all `NPCInteraction` types. `NPCInteraction` (singular) is an abstract class that defines what a button can do. It contains some properties and abstract methods.
 
-* `ShowExcalmation`
+* `ShowExclamation`
   * Set to true to display a small exclamation point next to the chat button.
 * `LocalPlayer`
   * The local player instance of who is speaking to the NPC.
@@ -117,7 +117,7 @@ public class ColoredButton : NPCInteraction
 		// Do something here.
 	}
 
-	public override bool ShowExcalmation => true; // Makes the button have a small exclamation point next to it.
+	public override bool ShowExclamation => true; // Makes the button have a small exclamation point next to it.
 
 	// This hook lets you customize the color the chat button.
 	public override void TextColor(ref Color chatColor, ref Color chatColorShadow, bool hoveringOverButton) {
